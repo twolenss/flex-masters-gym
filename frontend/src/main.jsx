@@ -24,6 +24,8 @@ import {
   Dumbbell,
   Menu,
   X,
+  PanelLeftClose,
+  PanelLeftOpen,
   LockKeyhole,
   ShieldCheck,
   Eye,
@@ -274,7 +276,7 @@ function App() {
             <small>GYM MANAGEMENT</small>
           </span>
           <button className="sidebar-toggle" onClick={() => setSidebarCollapsed(!sidebarCollapsed)} aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}>
-            <Menu size={18} />
+            {sidebarCollapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
           </button>
           <button className="close" onClick={() => setMobile(false)}>
             <X />
@@ -284,8 +286,11 @@ function App() {
           {nav.map(([n, I]) => (
             <button
               className={page === n || (n === "Members" && ["Add Member", "Profile"].includes(page)) ? "active" : ""}
+              aria-label={n}
+              title={sidebarCollapsed ? n : undefined}
               onClick={() => {
                 setPage(n);
+                setSidebarCollapsed(false);
                 setMobile(false);
               }}
               key={n}
