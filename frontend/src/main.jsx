@@ -118,6 +118,7 @@ function App() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
   const [mobile, setMobile] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [notice, setNotice] = useState("");
   const apiHeaders = () => ({ "Content-Type": "application/json", Authorization: "Bearer " + localStorage.flexmasterApiToken });
   useEffect(() => {
@@ -263,7 +264,7 @@ function App() {
   if (!authed) return <Login onLogin={login} />;
   return (
     <div className="app">
-      <aside className={mobile ? "open" : ""}>
+      <aside className={`${mobile ? "open" : ""} ${sidebarCollapsed ? "collapsed" : ""}`.trim()}>
         <div className="brand">
           <span className="brandmark">
             <Dumbbell size={21} />
@@ -272,6 +273,9 @@ function App() {
             FLEX<span>MASTER</span>
             <small>GYM MANAGEMENT</small>
           </span>
+          <button className="sidebar-toggle" onClick={() => setSidebarCollapsed(!sidebarCollapsed)} aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}>
+            <Menu size={18} />
+          </button>
           <button className="close" onClick={() => setMobile(false)}>
             <X />
           </button>
@@ -291,16 +295,20 @@ function App() {
             </button>
           ))}
         </nav>
-        <button className="owner" onClick={logout}>
-          <div className="avatar dark">{account?.name?.split(" ").map(part => part[0]).join("").slice(0, 2) || "FM"}</div>
-          <div>
-            <b>{account?.name || "Flex-Master Staff"}</b>
-            <small>{account?.role || "Staff"}</small>
+        <div className="account-panel">
+          <div className="owner">
+            <div className="avatar dark">{account?.name?.split(" ").map(part => part[0]).join("").slice(0, 2) || "FM"}</div>
+            <div>
+              <b>{account?.name || "Flex-Master Staff"}</b>
+              <small>{account?.role || "Staff"}</small>
+            </div>
           </div>
-          <LogOut size={17} />
-        </button>
+          <button className="signout" onClick={logout} title="Sign out of Flex-Master">
+            <LogOut size={15} /> Sign out
+          </button>
+        </div>
       </aside>
-      <main>
+      <main className={sidebarCollapsed ? "sidebar-collapsed" : ""}>
         <header>
           <button className="menu" onClick={() => setMobile(true)}>
             <Menu />
